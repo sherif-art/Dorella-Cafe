@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorella Cafe & Pastane</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        
+        :root {
+            --gold: #C5A059;       
+            --cream: #FDFCF5;      
+            --dark: #2C241E;     
+            --gray: #666;      
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(253, 252, 245, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000; padding: 15px 0;
+        }
+
+        .nav-container {
+            width: 90%; max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-size: 24px; font-weight: 700; color: var(--dark);
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
+        }
+        .logo i { color: var(--gold); }
+
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a {
+            text-decoration: none; color: var(--dark); font-weight: 500; font-size: 13px;
+            text-transform: uppercase; transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        
+        @media(max-width: 768px) { .nav-links { display: none; } }
+
+        
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('resim5.png');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: #fff;
+        }
+        
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .btn-gold {
+            padding: 12px 30px; background: var(--gold); color: #fff;
+            text-decoration: none; border-radius: 30px; font-weight: 600;
+            transition: 0.3s; display: inline-block;
+        }
+        .btn-gold:hover { background: var(--dark); }
+
+        
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 10px; }
+        .divider { height: 3px; width: 70px; background: var(--gold); margin: 0 auto; }
+
+        
+        #story { background-color: #fff; }
+        .story-container { width: 80%; max-width: 800px; margin: 0 auto; text-align: center; }
+
+        
+        #menu { background-color: var(--cream); }
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px; width: 90%; max-width: 1200px; margin: 0 auto;
+        }
+        
+        .menu-category h3 {
+            color: var(--gold); border-bottom: 2px solid #ddd;
+            padding-bottom: 15px; margin-bottom: 25px;
+            text-align: center; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .menu-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px dotted #ccc; padding-bottom: 5px; }
+        .item-name { font-weight: 600; color: var(--dark); }
+        .item-price { color: var(--gold); font-weight: 700; }
+
+        
+        #special { background-color: var(--dark); color: #fff; }
+        #special .section-title h2 { color: var(--gold); }
+        .special-content { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; width: 90%; margin: 0 auto; align-items: center; }
+        .special-img img { width: 100%; max-width: 400px; border: 2px solid var(--gold); border-radius: 10px; }
+        .special-text { max-width: 500px; }
+
+        
+        #gallery { background-color: #fff; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px; width: 90%; max-width: 1200px; margin: 0 auto;
+        }
+        .gallery-img {
+            height: 250px; width: 100%; object-fit: cover;
+            border-radius: 5px; transition: 0.3s;
+        }
+        .gallery-img:hover { transform: scale(1.02); filter: brightness(0.9); }
+
+        
+        #order { background-color: #F8F6F0; text-align: center; }
+        .order-box {
+            background: #fff; padding: 40px; border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: inline-block; max-width: 600px; width: 90%;
+        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;
+        }
+        .btn-whatsapp {
+            width: 100%; padding: 15px; background-color: #25D366;
+            color: white; font-weight: bold; border: none; border-radius: 5px; cursor: pointer;
+            font-size: 1.1rem; transition: 0.3s;
+        }
+        .btn-whatsapp:hover { background-color: #128C7E; }
+
+        
+        footer { background: var(--dark); color: #fff; text-align: center; padding: 40px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fas fa-cookie-bite"></i> DORELLA</a>
+            <ul class="nav-links">
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#story">Hikayemiz</a></li>
+                <li><a href="#menu">Menü</a></li>
+                <li><a href="#special">Özel Günler</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#order" class="btn-gold" style="padding: 5px 15px; font-size:12px;">Sipariş Ver</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="hero-text">
+            <h1>DORELLA</h1>
+            <p>PASTANE & CAFE</p>
+            <br>
+            <a href="#menu" class="btn-gold">Lezzetleri Keşfet</a>
+        </div>
+    </section>
+
+    <section id="story">
+        <div class="story-container">
+            <div class="section-title">
+                <h2>Hikayemiz</h2>
+                <div class="divider"></div>
+            </div>
+            <p style="margin-bottom: 15px; color: #555;">
+                Dorella'nın hikayesi, taze öğütülmüş kahve çekirdeklerinin kokusunu, fırından yeni çıkmış hamur işlerinin sıcaklığıyla buluşturma tutkusuyla başladı. İsmimizdeki zarafeti, mutfağımızdaki ustalıkla birleştirerek, sadece bir kafe değil, şehrin karmaşasında nefes alabileceğiniz bir lezzet durağı yarattık.
+            </p>
+            <p style="color: #555;">
+                Mutfağımızda "önce kalite" diyerek çıktığımız bu yolda; Belçika çikolatalarını, mevsimin en taze meyvelerini ve geleneksel yöntemlerle açılan hamurları modern tariflerle harmanlıyoruz. Hoş geldiniz, burası sizin yeriniz.
+            </p>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-title">
+            <h2>Menümüz</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="menu-grid">
+            
+            <div class="menu-category">
+                <h3><i class="fas fa-bread-slice"></i> Kahvaltı & Fırın</h3>
+                
+                <div class="menu-item"><span class="item-name">Simit</span><span class="item-price">20 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Poğaça (Sade)</span><span class="item-price">25 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Sosisli Poğaça</span><span class="item-price">30 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Zeytinli Poğaça</span><span class="item-price">25 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Peynirli Poğaça</span><span class="item-price">25 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Karışık Poğaça</span><span class="item-price">30 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Simit Sandviç</span><span class="item-price">75 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Minik Pizza</span><span class="item-price">40 ₺</span></div>
+            </div>
+
+            <div class="menu-category">
+                <h3><i class="fas fa-birthday-cake"></i> Tatlılar</h3>
+
+                <div class="menu-item"><span class="item-name">Brownie</span><span class="item-price">160 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Budapeşte</span><span class="item-price">180 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Cheesecake</span><span class="item-price">190 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Ekler</span><span class="item-price">90 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Fırın Sütlaç</span><span class="item-price">120 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Limonlu Mereng</span><span class="item-price">170 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Magnolia</span><span class="item-price">160 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Malaga Pasta</span><span class="item-price">190 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Medovik</span><span class="item-price">180 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Meyveli Tartolet</span><span class="item-price">140 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Profiterol</span><span class="item-price">170 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Red Velvet</span><span class="item-price">190 ₺</span></div>
+                <div class="menu-item"><span class="item-name">San Sebastian Cheesecake</span><span class="item-price">220 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Sufle</span><span class="item-price">160 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Tiramisu</span><span class="item-price">170 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Trileçe</span><span class="item-price">140 ₺</span></div>
+            </div>
+
+            <div class="menu-category">
+                <h3><i class="fas fa-coffee"></i> İçecekler</h3>
+
+                <div class="menu-item"><span class="item-name">Su</span><span class="item-price">15 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Soda</span><span class="item-price">30 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Çay</span><span class="item-price">35 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Bitki Çayı</span><span class="item-price">80 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Türk Kahvesi</span><span class="item-price">80 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Espresso</span><span class="item-price">70 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Americano</span><span class="item-price">90 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Filtre Kahve</span><span class="item-price">90 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Ice Americano</span><span class="item-price">100 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Iced Latte</span><span class="item-price">120 ₺</span></div>
+                <div class="menu-item"><span class="item-name">White Chocolate Mocha</span><span class="item-price">130 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Frappe</span><span class="item-price">120 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Milkshake</span><span class="item-price">140 ₺</span></div>
+                <div class="menu-item"><span class="item-name">Ev Yapımı Limonata</span><span class="item-price">100 ₺</span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="special">
+        <div class="section-title">
+            <h2>Özel Günler & Butik Pasta</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="special-content">
+            <div class="special-img">
+                <img src="resim6.png" alt="Butik Pasta">
+            </div>
+            <div class="special-text">
+                <h3>Hayalinizdeki Pastayı Tasarlayalım</h3>
+                <p>Doğum günü, nişan, söz veya kutlamalarınız için tamamen size özel tasarımlar yapıyoruz. İstediğiniz tema, renk ve aromayı seçin, gerisini Dorella şeflerine bırakın.</p>
+                <br>
+                <ul>
+                    <li>Şeker Hamurlu Tasarımlar</li>
+                    <li>Naked Cake (Sıvasız Pasta)</li>
+                    <li>Kişiye Özel Cupcake</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title">
+            <h2>Galerimiz</h2>
+            <div class="divider"></div>
+            <p style="color:#777; margin-top:10px;"></p>
+        </div>
+        <div class="gallery-grid">
+            <img src="resim1.png" class="gallery-img">
+            <img src="resim2.png" class="gallery-img">
+            <img src="resim3.png" class="gallery-img">
+            <img src="resim4.png" class="gallery-img">
+        </div>
+    </section>
+
+    <section id="order">
+        <div class="section-title">
+            <h2>Sipariş Oluştur</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="order-box">
+            <form onsubmit="sendWhatsapp(event)">
+                <div class="form-group">
+                    <label>Adınız Soyadınız</label>
+                    <input type="text" id="name" required placeholder="Örn: Ayşe Yılmaz">
+                </div>
+                <div class="form-group">
+                    <label>Sipariş Detayları</label>
+                    <textarea id="message" rows="4" required placeholder="Örn: 2 adet San Sebastian, 1 Iced Latte..."></textarea>
+                </div>
+                <button type="submit" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp ile Sipariş Ver
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>DORELLA CAFE & PASTANE</p>
+        <p style="font-size:12px; opacity:0.7">Yıldırım Selçukbey No:123, Bursa</p>
+    </footer>
+
+    <script>
+        function sendWhatsapp(e) {
+            e.preventDefault();
+            var name = document.getElementById("name").value;
+            var msg = document.getElementById("message").value;
+            
+            /
+            var telefon = "905511816798"; 
+            
+            var url = "https://wa.me/" + telefon + "?text=" 
+            + "Merhabalar, ben " + name + ". Sipariş vermek istiyorum: " + msg;
+            
+            window.open(url, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>
